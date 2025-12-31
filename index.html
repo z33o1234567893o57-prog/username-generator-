@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Username Generator</title>
+
+<style>
+body{
+  margin:0;
+  background:#0b1120;
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+
+.app{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  padding:16px;
+  box-sizing:border-box;
+}
+
+h2{
+  text-align:center;
+  margin:10px 0 5px;
+}
+
+small{
+  text-align:center;
+  color:#94a3b8;
+  margin-bottom:14px;
+}
+
+.section{
+  background:#020617;
+  border-radius:14px;
+  padding:12px;
+  margin-bottom:12px;
+}
+
+.section h3{
+  margin:0 0 10px;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#5865F2;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button.ig{ background:#E1306C; }
+button.tt{ background:#000; }
+button.snap{ background:#FFFC00; color:#000; }
+button.copy{ background:#22c55e; margin-bottom:12px; }
+
+#list{
+  margin-top:10px;
+  background:#020617;
+  border-radius:14px;
+  padding:10px;
+}
+
+.user{
+  padding:6px;
+  border-bottom:1px solid #1e293b;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h2>⚡ توليد يوزرات</h2>
+  <small>الطول: 2–3–4 أحرف | ✔️ قوي ⚠️ متوسط ❌ ضعيف</small>
+
+  <button class="copy" onclick="copyAll()">📋 نسخ اليوزرات</button>
+
+  <div class="section">
+    <h3>⚡ ديسكورد</h3>
+    <button onclick="generate('Discord')">توليد</button>
+  </div>
+
+  <div class="section">
+    <h3>📸 إنستقرام</h3>
+    <button class="ig" onclick="generate('Instagram')">توليد</button>
+  </div>
+
+  <div class="section">
+    <h3>🎵 تيك توك</h3>
+    <button class="tt" onclick="generate('TikTok')">توليد</button>
+  </div>
+
+  <div class="section">
+    <h3>👻 سناب</h3>
+    <button class="snap" onclick="generate('Snapchat')">توليد</button>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<script>
+let allUsers = [];
+
+// توليد يوزر بطول 2-3-4
+function randomUser(){
+  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const length = Math.floor(Math.random() * 3) + 2; // 2,3,4
+  let name = "";
+  for(let i=0;i<length;i++){
+    name += chars[Math.floor(Math.random()*chars.length)];
+  }
+  return name;
+}
+
+// تقييم شكلي
+function rateUser(name){
+  if(name.length === 4) return "✔️";
+  if(name.length === 3) return "⚠️";
+  return "❌";
+}
+
+// توليد
+function generate(platform){
+  allUsers = [];
+  for(let i=0;i<500;i++){
+    const u = randomUser();
+    const rate = rateUser(u);
+    allUsers.push(rate + " " + platform + " : " + u);
+  }
+  render();
+}
+
+// عرض النتائج
+function render(){
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  for(let i=0;i<allUsers.length;i++){
+    const div = document.createElement("div");
+    div.className = "user";
+    div.textContent = allUsers[i];
+    list.appendChild(div);
+  }
+}
+
+// نسخ
+function copyAll(){
+  if(allUsers.length === 0){
+    alert("❌ ما فيه يوزرات");
+    return;
+  }
+  navigator.clipboard.writeText(allUsers.join("\n"))
+    .then(()=>alert("✅ تم النسخ"));
+}
+</script>
+
+</body>
+</html>
