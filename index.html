@@ -1,165 +1,80 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Username Generator</title>
-
+<title>King Town</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-body{
-  margin:0;
-  background:#0b1120;
-  color:#fff;
-  font-family:Arial, sans-serif;
-}
-
-.app{
-  display:flex;
-  flex-direction:column;
-  min-height:100vh;
-  padding:16px;
-  box-sizing:border-box;
-}
-
-h2{
-  text-align:center;
-  margin:10px 0 5px;
-}
-
-small{
-  text-align:center;
-  color:#94a3b8;
-  margin-bottom:14px;
-}
-
-.section{
-  background:#020617;
-  border-radius:14px;
-  padding:12px;
-  margin-bottom:12px;
-}
-
-.section h3{
-  margin:0 0 10px;
-  font-size:16px;
-}
-
-button{
-  width:100%;
-  padding:14px;
-  border:none;
-  border-radius:12px;
-  background:#5865F2;
-  color:white;
-  font-size:15px;
-  cursor:pointer;
-}
-
-button.ig{ background:#E1306C; }
-button.tt{ background:#000; }
-button.snap{ background:#FFFC00; color:#000; }
-button.copy{ background:#22c55e; margin-bottom:12px; }
-
-#list{
-  margin-top:10px;
-  background:#020617;
-  border-radius:14px;
-  padding:10px;
-}
-
-.user{
-  padding:6px;
-  border-bottom:1px solid #1e293b;
-  font-size:13px;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo', sans-serif;}
+body{background:#0b1120;color:#fff;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#0f172a;position:sticky;top:0;}
+.logo{font-weight:900;font-size:22px;color:#ff7b00;}
+nav a{color:#ddd;text-decoration:none;margin:0 10px;transition:.3s;}
+nav a:hover{color:#ff7b00;}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:60px 40px;}
+.hero-card{width:280px;height:170px;border-radius:20px;background:linear-gradient(135deg,#ff7b00,#ff9f43);display:flex;justify-content:center;align-items:center;font-size:48px;font-weight:900;color:#111;box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.hero-text{max-width:500px;}
+.hero-text h1{font-size:30px;margin-bottom:15px;}
+.hero-text p{color:#ccc;margin-bottom:20px;}
+.btn{padding:12px 25px;background:#ff7b00;border:none;border-radius:10px;color:white;cursor:pointer;font-weight:bold;transition:.3s;text-decoration:none;display:inline-block;}
+.btn:hover{background:#ff9f43;transform:scale(1.05);}
+.section{padding:60px;}
+.section h2{margin-bottom:20px;color:#ff7b00;}
+.box{background:#111827;padding:25px;border-radius:15px;margin-bottom:20px;line-height:1.8;color:#ccc;}
+iframe{border-radius:12px;}
+footer{background:#0f172a;padding:20px;text-align:center;color:#777;margin-top:50px;}
+@media(max-width:768px){.hero{padding:40px 20px;text-align:center;justify-content:center}.hero-card{margin-bottom:30px}.section{padding:40px 20px}}
 </style>
 </head>
-
 <body>
 
-<div class="app">
-  <h2>⚡ توليد يوزرات</h2>
-  <small>الطول: 2–3–4 أحرف | ✔️ قوي ⚠️ متوسط ❌ ضعيف</small>
+<header>
+    <div class="logo">King Town</div>
+    <nav>
+        <a href="#hero">الرئيسية</a>
+        <a href="#rules">القوانين</a>
+        <a href="#store">المتجر</a>
+        <a href="#activation">التفعيل</a>
+    </nav>
+</header>
 
-  <button class="copy" onclick="copyAll()">📋 نسخ اليوزرات</button>
+<section class="hero" id="hero">
+    <div class="hero-card">KT</div>
+    <div class="hero-text">
+        <h1>King Town - CFW</h1>
+        <p>سيرفر حياة واقعية منظم بإدارة قوية ونظام احترافي يحاكي الواقع ويقدم تجربة رول بلاي فريدة.</p>
+        <a href="#activation" class="btn">ابدأ التفعيل الآن</a>
+    </div>
+</section>
 
-  <div class="section">
-    <h3>⚡ ديسكورد</h3>
-    <button onclick="generate('Discord')">توليد</button>
-  </div>
+<section class="section" id="rules">
+    <h2>القوانين</h2>
+    <div class="box">
+        • يمنع RDM و VDM<br>
+        • يمنع الميتا جيمينغ واستخدام معلومات خارج اللعبة<br>
+        • الالتزام بالرول بلاي الواقعي<br>
+        • احترام جميع اللاعبين والإدارة
+    </div>
+</section>
 
-  <div class="section">
-    <h3>📸 إنستقرام</h3>
-    <button class="ig" onclick="generate('Instagram')">توليد</button>
-  </div>
+<section class="section" id="store">
+    <h2>المتجر</h2>
+    <div class="box">
+        لا يوجد حالياً... قريباً 🚀
+    </div>
+</section>
 
-  <div class="section">
-    <h3>🎵 تيك توك</h3>
-    <button class="tt" onclick="generate('TikTok')">توليد</button>
-  </div>
+<section class="section" id="activation">
+    <h2>تفعيل السيرفر</h2>
+    <div class="box">
+        <iframe src="https://forms.gle/p56ucx2iLgELdGVB7?embedded=true" width="100%" height="900">جاري التحميل…</iframe>
+    </div>
+</section>
 
-  <div class="section">
-    <h3>👻 سناب</h3>
-    <button class="snap" onclick="generate('Snapchat')">توليد</button>
-  </div>
-
-  <div id="list"></div>
-</div>
-
-<script>
-let allUsers = [];
-
-// توليد يوزر بطول 2-3-4
-function randomUser(){
-  const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
-  const length = Math.floor(Math.random() * 3) + 2; // 2,3,4
-  let name = "";
-  for(let i=0;i<length;i++){
-    name += chars[Math.floor(Math.random()*chars.length)];
-  }
-  return name;
-}
-
-// تقييم شكلي
-function rateUser(name){
-  if(name.length === 4) return "✔️";
-  if(name.length === 3) return "⚠️";
-  return "❌";
-}
-
-// توليد
-function generate(platform){
-  allUsers = [];
-  for(let i=0;i<500;i++){
-    const u = randomUser();
-    const rate = rateUser(u);
-    allUsers.push(rate + " " + platform + " : " + u);
-  }
-  render();
-}
-
-// عرض النتائج
-function render(){
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  for(let i=0;i<allUsers.length;i++){
-    const div = document.createElement("div");
-    div.className = "user";
-    div.textContent = allUsers[i];
-    list.appendChild(div);
-  }
-}
-
-// نسخ
-function copyAll(){
-  if(allUsers.length === 0){
-    alert("❌ ما فيه يوزرات");
-    return;
-  }
-  navigator.clipboard.writeText(allUsers.join("\n"))
-    .then(()=>alert("✅ تم النسخ"));
-}
-</script>
+<footer>
+    © 2026 King Town - All Rights Reserved
+</footer>
 
 </body>
 </html>
